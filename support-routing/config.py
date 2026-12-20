@@ -1,10 +1,9 @@
-"""Transparent scenario assumptions for support-routing simulation."""
-DATA_URL = "https://huggingface.co/datasets/chiapudding/kaggle-customer-service/resolve/main/customer_support_tickets.csv"
-DATA_PATH = "data/customer_support_tickets.csv"
+"""Transparent scenario assumptions for the support-routing simulation."""
+DATA_URL = "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset/resolve/main/Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv"
+DATA_PATH = "data/bitext_customer_support.csv"
 RANDOM_STATE = 42
 N_MONTE_CARLO = 500
-AI_SUCCESS = {"Product inquiry": 0.88, "Billing inquiry": 0.72, "Cancellation request": 0.68, "Refund request": 0.55, "Technical issue": 0.42}
-CHANNEL_COST = {"AI": 0.20, "L1": 1.50, "Expert": 3.20}
+AI_SUCCESS = {"ACCOUNT":0.82,"CANCELLATION_FEE":0.68,"CONTACT":0.35,"DELIVERY":0.82,"FEEDBACK":0.35,"INVOICE":0.80,"NEWSLETTER":0.92,"ORDER":0.75,"PAYMENT":0.55,"REFUND":0.60,"SHIPPING_ADDRESS":0.80}
+CHANNEL_COST = {"AI":0.20,"L1":1.50,"Expert":3.20}
 ESCALATION_COST = 2.40
-CHANNEL_CAPACITY = {"AI": 500, "L1": 240, "Expert": 90}
-SERVICE_MINUTES = {"AI": 2.0, "L1": 8.0, "Expert": 18.0}
+CHANNEL_CAPACITY = {"AI":500,"L1":240,"Expert":90}
