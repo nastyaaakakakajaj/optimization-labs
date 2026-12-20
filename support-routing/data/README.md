@@ -1,8 +1,8 @@
 # Dataset
 
-The project uses the public Customer Support Tickets dataset (8,469 rows; 17 columns):
-- Dataset card: https://huggingface.co/datasets/anirudhhari/customer-support-tickets
-- CSV mirror: https://huggingface.co/datasets/chiapudding/kaggle-customer-service/resolve/main/customer_support_tickets.csv
-- Original Kaggle dataset: https://www.kaggle.com/datasets/suraj520/customer-support-ticket-datasets
+The project uses the public **Bitext Customer Support LLM Chatbot Training Dataset**:
+- Dataset card: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset
+- CSV: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset/resolve/main/Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv
+- Dataset specification: 26,872 question/answer pairs, 27 intents and 11 high-level categories.
 
-The CSV is downloaded at first run and is not committed because it contains customer names and email addresses. The pipeline drops direct identifiers immediately. The source does not contain actual AI-vs-human handling, AI success labels, or explicit escalation labels. AI success probabilities, costs, and capacities are scenario assumptions, not learned estimates.
+This is a hybrid synthetic dataset, not a raw operational support log. It is suitable for supervised intent/category recognition, but it does not contain real AI routing outcomes, human handling costs, escalation labels, queue wait times or actual agent capacities. AI-success probabilities, costs and capacities in `config.py` are explicit scenario assumptions and must not be presented as measured company data. The raw CSV is downloaded at runtime and not committed.
