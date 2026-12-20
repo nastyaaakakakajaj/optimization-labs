@@ -9,7 +9,7 @@ on:
 
 permissions:
   contents: write
- njobs:
+jobs:
   build:
     runs-on: ubuntu-latest
     defaults:
