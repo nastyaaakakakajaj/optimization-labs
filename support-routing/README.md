@@ -21,8 +21,12 @@ The first run downloads the public Bitext dataset (26,872 question/answer pairs,
 
 Minimize `Σ(k,j) c[k,j]x[k,j] + Σ(j)q[j](Σ(k)x[k,j])²`, subject to `Σ(j)x[k,j]=d[k]`, `Σ(k)x[k,j]≤C[j]`, and `x[k,j]≥0`.
 
+## Latest run
+
+GitHub Actions completed the tests and end-to-end experiment. Category classification reached 99.70% accuracy (Macro-F1 99.69%); intent classification reached 97.84% accuracy (Macro-F1 97.85%). Across 500 Monte Carlo runs, mean cost was 14,286.55 for optimization versus 50,514.66 for the rule baseline; waiting proxy was 16.69 versus 62.25. Escalation rate was higher under optimization (16.3% versus 8.0%), so this is a trade-off, not an improvement on every metric.
+
 ## Important limitations
 
-The Bitext dataset does not record real AI-vs-human handling, AI success, escalations, queue wait times or agent capacities. AI-success probabilities, costs and channel capacities are transparent scenario assumptions in `config.py`, not learned facts. The waiting metric is a queue-load proxy, not measured customer wait time. The dataset is synthetic and model quality on it does not guarantee real-world performance. See `report.md`.
+Bitext is synthetic training data. It does not record real AI-vs-human handling, AI success, escalations, queue wait times or agent capacities. AI-success probabilities, costs and channel capacities are transparent scenario assumptions in `config.py`, not learned facts. The waiting metric is a queue-load proxy, not measured customer wait time. High ML scores on this dataset do not guarantee real-world performance. See `report.md`.
 
 Dataset: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset (CDLA-Sharing-1.0).
