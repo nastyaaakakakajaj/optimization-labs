@@ -37,7 +37,7 @@ def optimize_allocation(demand, ai_success=None):
     return pd.DataFrame(integer,index=cats,columns=CHANNELS),float(res.fun)
 
 def baseline_allocation(demand):
-    ai_categories={"ACCOUNT","DELIVERY","INVOICE","NEWSLETTER","SHIPPING_ADDRESS"}; expert_categories={"CONTACT","FEEDBACK","REFUND"}; rows={}
+    ai_categories={"ACCOUNT","DELIVERY","INVOICE","SUBSCRIPTION","SHIPPING"}; expert_categories={"CONTACT","FEEDBACK","REFUND"}; rows={}
     for k,n in demand.items():
         row={c:0 for c in CHANNELS}
         if k in ai_categories: row["AI"]=n
