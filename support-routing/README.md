@@ -23,7 +23,7 @@ Minimize `Σ(k,j) c[k,j]x[k,j] + Σ(j)q[j](Σ(k)x[k,j])²`, subject to `Σ(j)x[k
 
 ## Latest run
 
-GitHub Actions completed the tests and end-to-end experiment. Category classification reached 99.70% accuracy (Macro-F1 99.69%); intent classification reached 97.84% accuracy (Macro-F1 97.85%). Across 500 Monte Carlo runs, mean cost was 14,286.55 for optimization versus 50,514.66 for the rule baseline; waiting proxy was 16.69 versus 62.25. Escalation rate was higher under optimization (16.3% versus 8.0%), so this is a trade-off, not an improvement on every metric.
+GitHub Actions completed the tests and end-to-end experiment. Category classification reached 99.70% accuracy (Macro-F1 99.69%); intent classification reached 97.84% accuracy (Macro-F1 97.85%). Across 500 Monte Carlo runs, mean cost was 11,654.36 for optimization versus 31,553.02 for the rule baseline; waiting proxy was 15.25 versus 48.95. Escalation rate was higher under optimization (15.6% versus 8.7%), so this is a trade-off, not an improvement on every metric.
 
 ## Important limitations
 
