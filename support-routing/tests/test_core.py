@@ -2,7 +2,7 @@ import unittest
 from src.optimization import optimize_allocation, monte_carlo
 class OptimizationTests(unittest.TestCase):
     def setUp(self):
-        self.demand={"ACCOUNT":20,"CANCELLATION_FEE":10,"CONTACT":8,"DELIVERY":25,"FEEDBACK":8,"INVOICE":20,"NEWSLETTER":15,"ORDER":25,"PAYMENT":20,"REFUND":15,"SHIPPING_ADDRESS":14}
+        self.demand={"ACCOUNT":20,"CANCEL":10,"CONTACT":8,"DELIVERY":25,"FEEDBACK":8,"INVOICE":20,"SUBSCRIPTION":15,"ORDER":25,"PAYMENT":20,"REFUND":15,"SHIPPING":14}
     def test_allocation_preserves_demand_and_capacity(self):
         allocation,objective=optimize_allocation(self.demand)
         self.assertEqual(list(allocation.sum(axis=1)),list(self.demand.values()))
