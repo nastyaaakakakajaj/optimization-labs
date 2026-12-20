@@ -7,8 +7,13 @@ on:
       - '.github/workflows/support-routing.yml'
   workflow_dispatch:
 
+concurrency:
+  group: support-routing-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
