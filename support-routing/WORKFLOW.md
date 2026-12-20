@@ -1,3 +1,3 @@
-# Reproducible run
+# Автоматический запуск проекта
 
-A GitHub Actions workflow runs the unit tests and the full pipeline when files in this folder change. On success it commits generated CSV summaries, JSON metrics and PNG charts to `support-routing/results/`. The source CSV is excluded from version control because it contains direct customer identifiers.
+GitHub Actions запускает модульные тесты и полный вычислительный процесс при изменении файлов в этой папке. Если запуск завершается успешно, система добавляет в репозиторий сформированные CSV-таблицы, JSON-файлы с метриками и графики PNG в папку `support-routing/results/`. Исходный CSV-файл датасета не добавляется в репозиторий.
