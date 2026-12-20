@@ -1,5 +1,5 @@
 ,cost,cost,waiting_proxy,waiting_proxy,escalation_rate,escalation_rate,capacity_violation,capacity_violation,total_tickets,total_tickets
 ,mean,std,mean,std,mean,std,mean,std,mean,std
 strategy,,,,,,,,,,
-Optimization,20164.553,7305.701,19.115,2.818,0.198,0.015,68.392,24.314,699.882,26.812
-Rule baseline,132251.859,20457.965,107.4,9.739,0.023,0.006,248.596,23.254,698.398,26.394
+Optimization,14286.549,5337.033,16.693,2.674,0.163,0.014,50.562,24.192,705.816,26.946
+Rule baseline,50514.657,11056.146,62.247,7.362,0.08,0.009,128.22,17.884,703.95,28.221

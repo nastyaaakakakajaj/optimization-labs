@@ -1,6 +1,12 @@
 ,AI,L1,Expert
-Product inquiry,136,0,0
-Billing inquiry,0,135,0
-Cancellation request,0,140,0
-Refund request,0,0,145
-Technical issue,0,0,144
+ACCOUNT,183,0,0
+CANCELLATION_FEE,0,1,0
+CONTACT,0,0,61
+DELIVERY,61,0,0
+FEEDBACK,0,0,61
+INVOICE,61,0,0
+NEWSLETTER,1,0,0
+ORDER,0,122,0
+PAYMENT,0,61,0
+REFUND,0,0,91
+SHIPPING_ADDRESS,1,0,0
