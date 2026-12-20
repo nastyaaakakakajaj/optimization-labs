@@ -13,8 +13,9 @@ The first run downloads the public 8,469-row Customer Support Tickets CSV. The r
 
 ## Methods
 
-- TF-IDF + Logistic Regression predicts ticket category from subject and description.
-- Ridge regression estimates resolution time for records with observed values.
+- TF-IDF + Logistic Regression predicts ticket category from subject and description, with channel and product context.
+- A second supervised classifier predicts ticket priority using text, category, channel and product.
+- The selected dataset version has no observed time-to-resolution values, so regression is not trained.
 - SLSQP solves a constrained convex allocation model with direct costs, expected AI escalation costs, and quadratic congestion penalties.
 - 500 Monte Carlo replications compare the optimizer with a transparent rule-based baseline.
 
@@ -24,6 +25,6 @@ Minimize `Σ(k,j) c[k,j]x[k,j] + Σ(j)q[j](Σ(k)x[k,j])²`, subject to `Σ(j)x[k
 
 ## Important data limitations
 
-The dataset does not record AI-vs-human handling, AI success, or explicit escalation. AI success probabilities, costs, and channel capacities are transparent scenario assumptions in `config.py`, not learned facts. Resolution-time labels are incomplete. The waiting metric is a queue-load proxy, not measured customer wait time. See `report.md` for the full discussion.
+The dataset does not record AI-vs-human handling, AI success, or explicit escalation. AI success probabilities, costs, and channel capacities are transparent scenario assumptions in `config.py`, not learned facts. The time-to-resolution field has no observed values in this source version. The waiting metric is a queue-load proxy, not measured customer wait time. See `report.md` for the full discussion.
 
 Dataset sources: https://huggingface.co/datasets/anirudhhari/customer-support-tickets and https://www.kaggle.com/datasets/suraj520/customer-support-ticket-datasets
