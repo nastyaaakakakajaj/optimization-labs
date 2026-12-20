@@ -1,8 +1,8 @@
-# Dataset
+# Датасет
 
-The project uses the public **Bitext Customer Support LLM Chatbot Training Dataset**:
-- Dataset card: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset
-- CSV: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset/resolve/main/Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv
-- Dataset specification: 26,872 question/answer pairs, 27 intents and 11 high-level categories.
+В проекте используется открытый набор данных **Bitext Customer Support LLM Chatbot Training Dataset**:
+- Страница датасета: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset
+- Файл CSV: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset/resolve/main/Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv
+- Состав: 26 872 пары «обращение — ответ», 27 типов намерений и 11 категорий верхнего уровня.
 
-This is a hybrid synthetic dataset, not a raw operational support log. It is suitable for supervised intent/category recognition, but it does not contain real AI routing outcomes, human handling costs, escalation labels, queue wait times or actual agent capacities. AI-success probabilities, costs and capacities in `config.py` are explicit scenario assumptions and must not be presented as measured company data. The raw CSV is downloaded at runtime and not committed.
+Это синтетически сформированный набор, а не реальные журналы работы службы поддержки. Он подходит для обучения моделей распознавания категорий и намерений, но не содержит фактических результатов маршрутизации обращений между AI и операторами, затрат на обработку человеком, меток эскалации, времени ожидания или реальной пропускной способности операторов. Вероятности успешной обработки AI, затраты и вместимость каналов в `config.py` являются явными сценарными предположениями и не должны представляться как измеренные данные компании. Исходный CSV загружается при запуске и не хранится в репозитории.
