@@ -1,32 +1,32 @@
-# Support Routing Optimization: AI vs Human Agents
+# Распределение обращений службы поддержки между AI и операторами
 
-A reproducible project for allocating customer-support requests between an AI assistant, first-line operators (L1), and experts. Pipeline: dataset → supervised ML → Monte Carlo simulation → optimization → evaluation.
+Учебный проект по распределению обращений клиентов между AI-ассистентом, операторами первой линии и экспертами. Полный процесс: датасет → обучение ML-моделей → имитация Монте-Карло → оптимизация → оценка результатов.
 
-## Run
+## Как запустить проект
 
 ```bash
 pip install -r requirements.txt
 python run_project.py
 ```
 
-The first run downloads the public Bitext dataset (26,872 question/answer pairs, 27 intents and 11 categories). The dataset is hybrid synthetic training data, not a real company's operational log.
+При первом запуске автоматически загружается открытый датасет Bitext: 26 872 пары «обращение — ответ», 27 типов намерений и 11 категорий. Это синтетически сформированный обучающий набор, а не реальные журналы обращений конкретной компании.
 
-## Methods
+## Используемые методы
 
-- TF-IDF + Logistic Regression predicts the high-level category (11 classes) and customer intent (27 classes) from the request text.
-- SLSQP solves a constrained convex allocation model with direct costs, expected AI escalation costs, and quadratic congestion penalties.
-- 500 Monte Carlo replications compare the optimizer with a transparent rule-based baseline.
+- TF-IDF и логистическая регрессия определяют категорию обращения (11 классов) и намерение клиента (27 классов) по тексту сообщения.
+- Метод SLSQP решает задачу распределения обращений с ограничениями, прямыми затратами, ожидаемыми затратами на эскалации и квадратичным штрафом за перегрузку каналов.
+- 500 повторений метода Монте-Карло позволяют сравнить оптимизатор с базовой стратегией, основанной на фиксированных правилах.
 
-## Model
+## Математическая модель
 
-Minimize `Σ(k,j) c[k,j]x[k,j] + Σ(j)q[j](Σ(k)x[k,j])²`, subject to `Σ(j)x[k,j]=d[k]`, `Σ(k)x[k,j]≤C[j]`, and `x[k,j]≥0`.
+Минимизируется функция `Σ(k,j) c[k,j]x[k,j] + Σ(j)q[j](Σ(k)x[k,j])²` при ограничениях `Σ(j)x[k,j]=d[k]`, `Σ(k)x[k,j]≤C[j]`, `x[k,j]≥0`.
 
-## Latest run
+## Результаты последнего запуска
 
-GitHub Actions completed the tests and end-to-end experiment. Category classification reached 99.70% accuracy (Macro-F1 99.69%); intent classification reached 97.84% accuracy (Macro-F1 97.85%). Across 500 Monte Carlo runs, mean cost was 11,654.36 for optimization versus 31,553.02 for the rule baseline; waiting proxy was 15.25 versus 48.95. Escalation rate was higher under optimization (15.6% versus 8.7%), so this is a trade-off, not an improvement on every metric.
+GitHub Actions успешно выполнил автоматические тесты и полный эксперимент. Точность классификации категории составила 99,70% (Macro-F1 — 99,69%); точность определения намерения — 97,84% (Macro-F1 — 97,85%). По итогам 500 симуляций средняя стоимость составила 11 654,36 условной единицы для оптимизации против 31 553,02 для базовой стратегии; показатель ожидаемого времени ожидания — 15,25 против 48,95. При этом доля эскалаций у оптимизатора выше: 15,6% против 8,7%. Следовательно, это компромисс между метриками, а не улучшение по каждому показателю.
 
-## Important limitations
+## Важные ограничения
 
-Bitext is synthetic training data. It does not record real AI-vs-human handling, AI success, escalations, queue wait times or agent capacities. AI-success probabilities, costs and channel capacities are transparent scenario assumptions in `config.py`, not learned facts. The waiting metric is a queue-load proxy, not measured customer wait time. High ML scores on this dataset do not guarantee real-world performance. See `report.md`.
+Датасет Bitext является синтетическим обучающим набором. В нём нет фактических данных о том, как реальные обращения распределялись между AI и операторами, как часто AI решал их успешно, сколько происходило эскалаций, сколько клиенты ждали ответа и какова реальная пропускная способность операторов. Вероятности успешной обработки AI, стоимости каналов и их вместимость заданы как сценарные предположения в `config.py`, а не получены из реальных наблюдений. Показатель ожидания — расчётная оценка нагрузки, а не измеренное время ожидания клиента. Высокие оценки ML на этом наборе не гарантируют такого же качества на реальных сообщениях. Подробности приведены в `report.md`.
 
-Dataset: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset (CDLA-Sharing-1.0).
+Датасет: https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset (лицензия CDLA-Sharing-1.0).
